@@ -1,0 +1,37 @@
+# Answers: k-NN Pump Assignment
+
+**Name:** Rasmi Salem  
+**Student number:** 20233701
+
+---
+
+### 1. What does k = 3 mean?
+The model looks at the 3 closest pumps in the training data based on their sensor readings. It predicts the class that appears most often among those 3 neighbors.
+
+### 2. Why do we scale the features?
+KNN uses distances. Temperature, vibration, and current have different units and ranges. Without scaling, the feature with larger numbers can influence the distance more than the others. MinMaxScaler puts the features on a comparable scale. We fit it only on training data to avoid data leakage.
+
+### 3. Read your confusion matrix
+- **Faulty pumps missed:** 4 (actually Faulty, predicted Normal).
+- **False alarms:** 0 (actually Normal, predicted Faulty).
+- **More expensive mistake:** Missing a faulty pump, because the pump might keep running and cause equipment damage or downtime before maintenance can fix it.
+
+### 4. Predictions for the new pumps
+
+| Pump | Prediction |
+| --- | --- |
+| NEW1 | Normal |
+| NEW2 | Faulty |
+| NEW3 | Normal |
+
+I am least sure about **NEW3**. Its readings are between the more clearly normal and faulty examples, and only 2 of its 3 nearest neighbors vote for Normal (compared with 3 out of 3 for NEW1 and NEW2).
+
+### Bonus (optional)
+- **Highest test accuracy:** k = 5, with **95.00%**.
+- **k = 3 with scaling:** **93.33%**.
+- **k = 3 without scaling:** **88.33%**.
+
+### Use of AI tools
+I used ChatGPT to help complete and debug the notebook, explain k-NN and scaling, and draft the written answers. I reviewed the results from running the notebook.
+
+
